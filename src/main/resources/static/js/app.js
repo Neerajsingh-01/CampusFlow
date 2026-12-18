@@ -1,4 +1,5 @@
 import { getPage, getRoute, routeNames } from "./views.js";
+import { fetchHealthStatus } from "./services/api.js";
 
 function initializeApp() {
   try {
@@ -8,6 +9,8 @@ function initializeApp() {
     const sidebar = document.querySelector("#primary-navigation");
     const menuToggle = document.querySelector("[data-nav-toggle]");
     const navBackdrop = document.querySelector("[data-nav-backdrop]");
+    let healthCheckStarted = false;
+    let backendStatus = { state: "checking", label: "Checking…" };
 
     if (!appRoot || !main || !pageTitle || !sidebar || !menuToggle || !navBackdrop) {
       throw new Error("CampusFlow application shell is incomplete.");
@@ -36,6 +39,7 @@ function initializeApp() {
       pageTitle.textContent = page.title;
       main.innerHTML = page.content;
       document.title = `CampusFlow — ${page.title}`;
+      updateBackendStatus();
 
       document.querySelectorAll("[data-route]").forEach((link) => {
         if (link.dataset.route === route) {
@@ -47,9 +51,40 @@ function initializeApp() {
 
       closeMobileNavigation();
 
+      if (route === "dashboard") {
+        startHealthCheck();
+      }
+
       if (focusMain) {
         main.focus({ preventScroll: true });
       }
+    }
+
+    function updateBackendStatus() {
+      const statusElement = document.querySelector("[data-api-status]");
+
+      if (!statusElement) {
+        return;
+      }
+
+      statusElement.dataset.state = backendStatus.state;
+      statusElement.textContent = backendStatus.label;
+    }
+
+    function startHealthCheck() {
+      if (healthCheckStarted) {
+        return;
+      }
+
+      healthCheckStarted = true;
+      fetchHealthStatus()
+        .then(() => {
+          backendStatus = { state: "connected", label: "Connected" };
+        })
+        .catch(() => {
+          backendStatus = { state: "unavailable", label: "Unavailable" };
+        })
+        .finally(updateBackendStatus);
     }
 
     document.addEventListener("click", (event) => {

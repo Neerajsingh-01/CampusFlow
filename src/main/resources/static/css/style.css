@@ -426,6 +426,39 @@ p {
   line-height: 1;
 }
 
+.backend-status {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.backend-status::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-text-subtle);
+  content: "";
+}
+
+.backend-status[data-state="connected"] {
+  color: var(--color-accent-hover);
+}
+
+.backend-status[data-state="connected"]::before {
+  background: #43816a;
+}
+
+.backend-status[data-state="unavailable"] {
+  color: #8e514a;
+}
+
+.backend-status[data-state="unavailable"]::before {
+  background: #a45a50;
+}
+
 .activity-empty {
   display: grid;
   min-height: 14rem;

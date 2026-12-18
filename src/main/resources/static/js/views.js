@@ -15,6 +15,7 @@ const dashboardContent = `
         <p class="panel__description">A clear view of what is configured so far.</p>
       </header>
       <ul class="status-list">
+        <li class="status-row"><span class="status-row__label">Backend API</span><span class="backend-status" data-api-status data-state="checking" role="status" aria-live="polite">Checking…</span></li>
         <li class="status-row"><span class="status-row__label">Academic setup</span><span class="status-value"><span class="status-value__mark" aria-hidden="true">—</span>Not configured</span></li>
         <li class="status-row"><span class="status-row__label">Timetable generation</span><span class="status-value"><span class="status-value__mark" aria-hidden="true">—</span>No timetable generated</span></li>
         <li class="status-row"><span class="status-row__label">Disruption management</span><span class="status-value"><span class="status-value__mark" aria-hidden="true">—</span>Not configured</span></li>
