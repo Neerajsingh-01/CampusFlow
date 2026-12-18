@@ -46,6 +46,8 @@
   --content-width: 72rem;
   --reading-width: 42rem;
   --page-gutter: clamp(1.25rem, 5vw, 4rem);
+  --sidebar-width: 16.5rem;
+  --topbar-height: 5rem;
 
   --transition-fast: 140ms ease;
   --transition-standard: 200ms ease;
